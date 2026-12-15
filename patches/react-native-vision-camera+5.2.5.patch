@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-vision-camera/android/build.gradle b/node_modules/react-native-vision-camera/android/build.gradle
+--- a/node_modules/react-native-vision-camera/android/build.gradle
++++ b/node_modules/react-native-vision-camera/android/build.gradle
+@@ -67,5 +67,9 @@
+   externalNativeBuild {
+     cmake {
+       path "CMakeLists.txt"
++      if (System.getProperty("os.name").toLowerCase().contains("windows")) {
++        def projectId = Integer.toHexString(rootProject.projectDir.absolutePath.toLowerCase().hashCode())
++        buildStagingDirectory new File(System.getProperty("java.io.tmpdir"), "vision-camera-$projectId")
++      }
+     }
+   }
